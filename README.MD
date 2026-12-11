@@ -36,8 +36,8 @@ A proposta é construir uma API para gerenciar chamados de suporte, desde a aber
 - [x] Persistir dados no PostgreSQL
 - [x] Gerenciar alterações do banco com migrations
 - [x] Validar dados de entrada
-- [ ] Padronizar respostas de erro
-- [ ] Melhorar o diagnóstico de falhas usando logs
+- [x] Padronizar respostas de erro
+- [x] Melhorar o diagnóstico de falhas usando logs
 
 ## Tecnologias
 

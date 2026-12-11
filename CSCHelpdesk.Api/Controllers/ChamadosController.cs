@@ -3,6 +3,7 @@ using CSCHelpdesk.Api.Models;
 using CSCHelpdesk.Api.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace CSCHelpdesk.Api.Controllers;
 
@@ -11,10 +12,14 @@ namespace CSCHelpdesk.Api.Controllers;
 public class ChamadosController : ControllerBase
 {
     private readonly CscHelpdeskDbContext _context;
+    private readonly ILogger<ChamadosController> _logger;
 
-    public ChamadosController(CscHelpdeskDbContext context)
+    public ChamadosController(
+        CscHelpdeskDbContext context ,
+        ILogger<ChamadosController> logger)
     {
         _context = context;
+        _logger = logger;
     }
 
     [HttpGet]
@@ -34,6 +39,8 @@ public class ChamadosController : ControllerBase
 
         if (chamado is null)
         {
+            _logger.LogWarning("Chamado {ChamadoId} não encontrado.", id);
+
             return NotFound();
         }
 
@@ -54,6 +61,11 @@ public class ChamadosController : ControllerBase
 
         _context.Chamados.Add(chamado);
         await _context.SaveChangesAsync();
+        _logger.LogInformation(
+            "Chamado {ChamadoId} criado com prioridade {Prioridade}.",
+            chamado.Id,
+            chamado.Prioridade
+        );
 
         return CreatedAtAction(
             nameof(GetPorId),
@@ -70,6 +82,10 @@ public class ChamadosController : ControllerBase
 
         if (chamado is null)
         {
+            _logger.LogWarning(
+                "Tentativa de atualizar chamado inexistente {ChamadoId}.",
+                id);
+
             return NotFound();
         }
 
@@ -80,6 +96,10 @@ public class ChamadosController : ControllerBase
         chamado.Status = dto.Status;
 
         await _context.SaveChangesAsync();
+        _logger.LogInformation(
+            "Chamado {ChamadoId} atualizado para o status {Status}.",
+            chamado.Id,
+            chamado.Status);
 
         return Ok(chamado);
     }
@@ -91,11 +111,18 @@ public class ChamadosController : ControllerBase
 
         if (chamado is null)
         {
+            _logger.LogWarning(
+                "Tentativa de excluir chamado inexistente {ChamadoId}.",
+                id);
+
             return NotFound();
         }
 
         _context.Chamados.Remove(chamado);
         await _context.SaveChangesAsync();
+        _logger.LogInformation(
+            "Chamado {ChamadoId} excluído.",
+            id);
 
         return NoContent();
     }
