@@ -83,4 +83,20 @@ public class ChamadosController : ControllerBase
 
         return Ok(chamado);
     }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Excluir(int id)
+    {
+        var chamado = await _context.Chamados.FindAsync(id);
+
+        if (chamado is null)
+        {
+            return NotFound();
+        }
+
+        _context.Chamados.Remove(chamado);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }

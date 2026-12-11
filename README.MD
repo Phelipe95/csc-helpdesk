@@ -29,13 +29,13 @@ A proposta é construir uma API para gerenciar chamados de suporte, desde a aber
 ## Funcionalidades
 
 - [x] Listar chamados cadastrados
+- [x] Consultar um chamado por ID
+- [x] Criar um chamado
+- [x] Atualizar um chamado
+- [x] Excluir um chamado
 - [x] Persistir dados no PostgreSQL
-- [x] Gerenciar alterações de estrutura do banco com migrations
-- [ ] Criar um chamado
-- [ ] Consultar um chamado por ID
-- [ ] Atualizar um chamado
-- [ ] Excluir um chamado
-- [ ] Validar dados de entrada
+- [x] Gerenciar alterações do banco com migrations
+- [x] Validar dados de entrada
 - [ ] Padronizar respostas de erro
 - [ ] Melhorar o diagnóstico de falhas usando logs
 
@@ -150,7 +150,11 @@ A aplicação informa no terminal o endereço local em que está ouvindo.
 
 | Método | Rota | Descrição |
 |---|---|---|
-| `GET` | `/api/chamados` | Lista os chamados cadastrados, dos mais recentes aos mais antigos |
+| `GET` | `/api/chamados` | Lista os chamados cadastrados |
+| `GET` | `/api/chamados/{id}` | Busca um chamado pelo ID |
+| `POST` | `/api/chamados` | Cria um chamado |
+| `PUT` | `/api/chamados/{id}` | Atualiza um chamado existente |
+| `DELETE` | `/api/chamados/{id}` | Exclui um chamado |
 
 Se não houver chamados cadastrados, a API retorna uma lista vazia:
 
