@@ -66,4 +66,57 @@ public class ChamadoDtoValidationTests
 
         Assert.Equal(esperado, valido);
     }
+
+        [Fact]
+    public void Criar_Chamado_Deve_Rejeitar_Titulo_Vazio()
+    {
+        var dto = new CriarChamadoDto
+        {
+            Titulo = string.Empty,
+            Descricao = "Descricao de teste",
+            Solicitante = "Phelipe",
+            Prioridade = "Normal"
+        };
+
+        var resultados = new List<ValidationResult>();
+        var contexto = new ValidationContext(dto);
+
+        var valido = Validator.TryValidateObject(
+            dto,
+            contexto,
+            resultados,
+            validateAllProperties: true);
+
+        Assert.False(valido);
+        Assert.Contains(
+            resultados,
+            resultado => resultado.MemberNames.Contains(nameof(dto.Titulo)));
+    }
+
+        [Theory]
+    [InlineData(120, true)]
+    [InlineData(121, false)]
+    public void Titulo_Deve_Respeitar_Limite_De_120_Caracteres(
+        int tamanho,
+        bool esperado)
+    {
+        var dto = new CriarChamadoDto
+        {
+            Titulo = new string('A', tamanho),
+            Descricao = "Descricao de teste",
+            Solicitante = "Phelipe",
+            Prioridade = "Normal"
+        };
+
+        var resultados = new List<ValidationResult>();
+        var contexto = new ValidationContext(dto);
+
+        var valido = Validator.TryValidateObject(
+            dto,
+            contexto,
+            resultados,
+            validateAllProperties: true);
+
+        Assert.Equal(esperado, valido);
+    }
 }
