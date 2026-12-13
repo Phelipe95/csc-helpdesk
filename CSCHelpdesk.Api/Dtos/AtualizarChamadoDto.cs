@@ -22,5 +22,8 @@ public class AtualizarChamadoDto
 
     [Required(ErrorMessage = "O status é obrigatório.")]
     [StringLength(30)]
+    [RegularExpression(
+        "^(Aberto|Em andamento|Resolvido|Cancelado)$",
+        ErrorMessage = "O status deve ser Aberto, Em andamento, Resolvido ou Cancelado.")]
     public string Status { get; set; } = string.Empty;
 }

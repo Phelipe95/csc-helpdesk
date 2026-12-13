@@ -18,5 +18,8 @@ public class CriarChamadoDto
 
     [Required(ErrorMessage = "A Prioridade é obrigatória.")]
     [StringLength(20)]
+    [RegularExpression(
+        "^(Baixa|Normal|Alta|Urgente)$",
+        ErrorMessage = "A prioridade deve ser Baixa, Normal, Alta ou Urgente.")]
     public string Prioridade { get; set; } = "Normal";
 }
